@@ -1,14 +1,16 @@
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # project root
+import pytest
+from ingest.parse import extract_pdf, extract_pdf_with_page_tiers
 
-from ingest.parse import extract_with_pymupdf
 
-def test_extract_clean_pdf():
-    sample = Path("data/raw/02MD787706E669D641C090B415DBE22DEE29.PDF")
-    if not sample.exists():
-        print("Skipping test: no sample PDF found.")
-        return
-    text = extract_with_pymupdf(sample)
-    assert len(text) > 100
-    print(f"Extracted {len(text)} characters.")
+def test_clean(sample_pdf):
+    result = extract_pdf(sample_pdf)
+    assert result["tier_used"] == "pymupdf"
+    assert "Insurance" in result["text"]
+
+
+def test_reject_html(tmp_path):
+    path = tmp_path / "fake.pdf"
+    path.write_text("<html>Please enable JavaScript</html>")
+    for parse in (extract_pdf, extract_pdf_with_page_tiers):
+        with pytest.raises(ValueError, match="Invalid PDF"):
+            parse(path)

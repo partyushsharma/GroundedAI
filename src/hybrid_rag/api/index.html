@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GroundedAI · RBI research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#142f2e;font:16px/1.55 system-ui,sans-serif}
+header,main{max-width:850px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c9d3ca}
+strong{font-size:20px;letter-spacing:-.8px}small,footer{color:#49615d;font-size:14px}h1,h2{font:normal clamp(34px,6vw,58px)/1.14 Georgia,serif;letter-spacing:-1.5px;margin:34px 0 14px}h2{font-size:30px}
+form,article{padding:22px;border:1px solid #c9d3ca;border-radius:14px;background:white;margin:24px 0;overflow-wrap:anywhere}
+textarea{width:100%;min-height:96px;resize:vertical;border:none;line-height:1.55;font-family:inherit;font-size:18px}
+button,input{border-radius:8px;padding:11px 16px;font:inherit}button{background:#115a4f;color:white;border:none;cursor:pointer}button:disabled{opacity:.55}
+input{border:1px solid #c9d3ca;background:white}section{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#example{background:none;color:#115a4f;padding:0;text-align:left;text-decoration:underline}blockquote{border-left:3px solid #d4a54d;padding-left:15px;margin:12px 0}
+footer{border-top:1px solid #c9d3ca;margin-top:38px;padding-top:18px}a{color:inherit}
+</style></head><body><header><strong>GroundedAI</strong><small id="status">RBI research</small></header>
+<main><h1>Ask the RBI documents</h1>
+<p>Search the local collection and check the wording on the cited page.</p>
+<form><textarea id="question" aria-label="Question" required maxlength="1200" placeholder="Ask about a circular or a regulation…"></textarea>
+<section><label id="dateLabel">As of <input type="date" id="asof"></label><button id="go">Find evidence →</button></section></form>
+<small>Try </small><button id="example">Where can I find the reporting instructions for insurance?</button>
+<div id="result" aria-live="polite"></div>
+<footer>Research aid only. The collection may omit amendments and withdrawals. Verify the current rule with the RBI before relying on it. <a href="/docs">API guide</a></footer></main>
+<script>
+const el=id=>document.getElementById(id), box=el('result');
+fetch('/health').then(r=>r.json()).then(h=>{
+ el('status').textContent=h.documents+' PDFs · '+h.passages+' passages · '+h.generation;
+ if(!h.dated)el('dateLabel').textContent='Historical filtering unavailable · dates missing';
+});
+el('example').onclick=()=>{el('question').value=el('example').textContent;el('question').focus()};
+function add(parent,tag,value){const child=document.createElement(tag);child.textContent=value;parent.append(child);return child}
+document.querySelector('form').onsubmit=async event=>{
+ event.preventDefault();el('go').disabled=true;box.textContent='Searching documents…';
+ try{
+  const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:el('question').value,as_of:el('asof')?.value||null})});
+  if(!r.ok)throw Error();
+  const data=await r.json();box.replaceChildren();
+  add(box,'h2',data.abstained?'Insufficient evidence':data.mode==='extractive'?'Matching passage':'Answer');
+  add(box,'p',data.answer);
+  data.citations.forEach((c,i)=>{const card=add(box,'article','');add(card,'small','['+(i+1)+'] '+(c.circular||c.pdf)+' · page '+c.page+(c.version?' · '+c.version:''));const a=add(card,'a','Open PDF · '+c.pdf);a.href='/sources/'+c.id+'#page='+c.page;a.target='_blank';a.rel='noopener';if(data.mode!=='extractive')add(card,'blockquote',c.quote)});
+  add(box,'small',data.elapsed_ms+' ms · '+data.mode);
+ }catch{box.textContent='Could not search. Check your question and try again.'}finally{el('go').disabled=false}
+};
+</script></body></html>

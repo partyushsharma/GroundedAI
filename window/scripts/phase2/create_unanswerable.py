@@ -61,7 +61,7 @@ base_notes = [
 ]
 
 # Write to JSONL
-with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
+with open(OUTPUT_FILE, 'x', encoding='utf-8') as f:
     for idx, (question, note) in enumerate(zip(all_questions, base_notes)):
         entry = {
             "question": question,
@@ -72,7 +72,7 @@ with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
             "question_type": "unanswerable",
             "gold_chunk_ids": [],  # Empty list
             "is_unanswerable": True,
-            "review_status": "Accepted",
+            "review_status": "Pending",
             "reviewer_notes": note,
             "id": idx
         }

@@ -1,3 +1,5 @@
+> Historical experiments. The old corpus contained access checks. See the [current evaluation](../../README.md) before using any numbers.
+
 # Phase 3 — Retrieval & Ablation Architecture
 
 This document explains, in plain language, **how the project searches for answers**, **why an experiment is a config file instead of a code change**, and **what every file in `scripts/phase3/` does**.

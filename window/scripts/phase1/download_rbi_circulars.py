@@ -63,14 +63,19 @@ def download_pdf(url, dest_dir):
     dest = dest_dir / filename
 
     if dest.exists():
-        return dest
+        with dest.open('rb') as f:
+            return dest if f.read(5) == b'%PDF-' else None
 
     try:
         resp = requests.get(url, headers=HEADERS, timeout=60, stream=True)
         resp.raise_for_status()
-        with open(dest, "wb") as f:
-            for chunk in resp.iter_content(chunk_size=8192):
-                f.write(chunk)
+        content = resp.content
+        if not content.startswith(b"%PDF-"):
+            print(f"Rejected non-PDF response for {filename}")
+            return None
+        temp = dest.with_suffix(".part")
+        temp.write_bytes(content)
+        temp.replace(dest)
         time.sleep(0.2)
         return dest
     except Exception as e:

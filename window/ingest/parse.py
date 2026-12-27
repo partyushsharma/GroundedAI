@@ -4,7 +4,6 @@ import shutil
 import pymupdf as fitz
 from pathlib import Path
 import logging
-from docling.document_converter import DocumentConverter
 from pdf2image import convert_from_path
 import pytesseract
 from ingest.models import ChunkMeta
@@ -47,7 +46,12 @@ def setup_tesseract() -> bool:
 POPPLER_PATH = find_poppler_path()
 TESSERACT_AVAILABLE = setup_tesseract()
 
-# ---- Tier 1 ----
+def require_pdf(path):
+    with path.open("rb") as stream:
+        if stream.read(5) != b"%PDF-":
+            raise ValueError(f"Invalid PDF header in {path.name}")
+
+
 def extract_with_pymupdf(pdf_path: Path) -> str:
     """
     Tier 1: fast text extraction using PyMuPDF.
@@ -57,6 +61,7 @@ def extract_with_pymupdf(pdf_path: Path) -> str:
     if not pdf_path.exists():
         raise FileNotFoundError(f"PDF not found: {pdf_path}")
     
+    require_pdf(pdf_path)
     try:
         doc = fitz.open(pdf_path)
         text_parts = []
@@ -79,6 +84,7 @@ def extract_with_docling(pdf_path: Path) -> str:
     Returns text as a single string.
     """
     try:
+        from docling.document_converter import DocumentConverter
         converter = DocumentConverter()
         result = converter.convert(pdf_path)
         markdown_text = result.document.export_to_markdown()
@@ -99,7 +105,7 @@ def is_extraction_poor(text: str, min_chars: int = 300) -> bool:
     return False
 
 def extract_pdf(pdf_path: Path, force_tier: str = None) -> dict:
-    logger.warning(f"Request Reached")
+    require_pdf(pdf_path)
     if not pdf_path.exists():
         raise FileNotFoundError(f"PDF not found: {pdf_path}")
 
@@ -121,6 +127,8 @@ def extract_pdf(pdf_path: Path, force_tier: str = None) -> dict:
     # ---- Tier 2 ----
     try:
         text_tier2 = extract_with_docling(pdf_path)
+        if not text_tier2.strip():
+            raise ValueError('Empty Docling extraction')
         return {
             "text": text_tier2,
             "tier_used": "docling",
@@ -167,6 +175,7 @@ def extract_with_tesseract(pdf_path: Path, dpi: int = 300) -> str:
 
 def extract_page_pymupdf(pdf_path: Path, page_num: int) -> str:
     """Extract text from a specific page using PyMuPDF."""
+    require_pdf(pdf_path)
     doc = fitz.open(pdf_path)
     page = doc[page_num]   # 0‑based index
     text = page.get_text()
@@ -175,6 +184,7 @@ def extract_page_pymupdf(pdf_path: Path, page_num: int) -> str:
 
 def extract_all_pages_docling(pdf_path: Path) -> list[str]:
     """Run Docling once and return a list of page texts."""
+    from docling.document_converter import DocumentConverter
     converter = DocumentConverter()
     result = converter.convert(pdf_path)
     doc = result.document
@@ -200,6 +210,7 @@ def extract_pdf_with_page_tiers(pdf_path: Path) -> tuple[list[str], list[str]]:
       - page_texts: list of strings, one per page.
       - page_tiers: list of tier names ('pymupdf', 'docling', 'tesseract'), same length.
     """
+    require_pdf(pdf_path)
     doc = fitz.open(pdf_path)
     page_count = len(doc)
     doc.close()
@@ -240,12 +251,13 @@ def extract_pdf_with_page_tiers(pdf_path: Path) -> tuple[list[str], list[str]]:
     for i in poor_indices:
         try:
             text = extract_page_tesseract(pdf_path, i)
+            if not text.strip():
+                raise ValueError("Empty OCR output")
             page_texts[i] = text
             page_tiers[i] = "tesseract"
         except Exception as e:
             logger.error(f"Tesseract also failed on page {i} of {pdf_path.name}: {e}")
-            page_texts[i] = ""
-            page_tiers[i] = "failed"
+            page_tiers[i] = "pymupdf" if page_texts[i].strip() else "failed"
 
     return page_texts, page_tiers
 

@@ -82,17 +82,20 @@ def deduplicate_chunks(input_path: Path, output_path: Path) -> Tuple[int, int]:
         # We can do a quick exact Jaccard check for confidence
         exact_dupes = []
         for rid in result_indices:
+            if rid in processed or chunks[rid]["meta"]["pdf_name"] != chunks[idx]["meta"]["pdf_name"]:
+                continue
             if rid == idx:
                 exact_dupes.append(rid)
                 continue
             # Compute exact Jaccard
-            jaccard = m.jaccard(minhashes[rid])
+            left, right = tokenize(chunks[idx]["text"]), tokenize(chunks[rid]["text"])
+            jaccard = len(left & right) / max(1, len(left | right))
             if jaccard >= THRESHOLD:
                 exact_dupes.append(rid)
         
         # Keep the first one in the group, discard the rest
         if exact_dupes:
-            keep_indices.add(exact_dupes[0])
+            keep_indices.add(idx)
             duplicate_count += len(exact_dupes) - 1
             processed.update(exact_dupes)
     

@@ -24,12 +24,12 @@ def get_naive_splitter(chunk_size: int = 512, overlap_tokens: int = 51):
     )
     return splitter
 
-def chunk_text(text: str, metadata: Dict[str, Any]) -> List[Dict[str, Any]]:
+def chunk_text(text: str, metadata: Dict[str, Any], chunk_size: int = 512, overlap: int = 51) -> List[Dict[str, Any]]:
     """
     Splits a single page's text into chunks, attaching the metadata to each chunk.
     Returns a list of dicts: {"text": str, "meta": dict}
     """
-    splitter = get_naive_splitter()
+    splitter = get_naive_splitter(chunk_size, overlap)
     chunks = splitter.split_text(text)
     
     chunk_records = []

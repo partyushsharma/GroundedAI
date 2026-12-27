@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "GroundedAI: hybrid retrieval RAG over Indian financial regulation, built to be measured"
 readme = "README.md"
 authors = [
-    { name = "Partyush Sharma", email = "isingh@scudio.ai" }
+    { name = "Partyush Sharma", email = "partyushabd555@gmail.com" }
 ]
 requires-python = ">=3.12,<3.13"
 
@@ -57,6 +57,11 @@ dependencies = [
     "typer>=0.26.8",
     # --- spaCy model, resolved via [tool.uv.sources] below ------------------
     "en-core-web-sm",
+    "pdf2image>=1.17.1",
+    "nltk>=3.10.4",
+    "beautifulsoup4>=4.15.0",
+    "tiktoken>=0.14.0",
+    "httpx>=0.28.1",
 ]
 
 [project.optional-dependencies]
@@ -81,6 +86,7 @@ build-backend = "uv_build"
 constraint-dependencies = ["langchain-community<0.4"]
 
 [tool.pytest.ini_options]
+addopts = "-p no:rerunfailures"
 testpaths = ["tests", "window/tests"]
 pythonpath = ["src", ".", "window"]
 

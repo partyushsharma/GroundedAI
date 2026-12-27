@@ -8,7 +8,7 @@ from pathlib import Path
 INPUT_FILE = Path("data/golden/raw_candidates.jsonl")
 OUTPUT_CSV = Path("data/golden/review_candidates.csv")
 
-with open(INPUT_FILE, 'r', encoding='utf-8') as f_in, open(OUTPUT_CSV, 'w', newline='', encoding='utf-8') as f_out:
+with open(INPUT_FILE, 'r', encoding='utf-8') as f_in, open(OUTPUT_CSV, 'x', newline='', encoding='utf-8') as f_out:
     writer = csv.writer(f_out)
     # Write header
     writer.writerow([

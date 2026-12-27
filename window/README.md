@@ -1,3 +1,5 @@
+> Historical implementation notes. Use the [current setup and results](../README.md) for this checkout.
+
 # Hybrid-RAG Document Parsing & Ingestion Engine
 
 A hybrid document parsing, chunking, and Retrieval-Augmented Generation (RAG) pipeline designed for processing RBI circulars and complex financial/legal PDF documents.
@@ -6,7 +8,7 @@ A hybrid document parsing, chunking, and Retrieval-Augmented Generation (RAG) pi
 
 ## 🏗️ Multi-Tier Ingestion Architecture
 
-The ingestion pipeline (`ingest/parse.py`) uses a 3-tiered fallback strategy per page to maximize extraction speed while ensuring 100% layout and text capture accuracy:
+The ingestion pipeline (`ingest/parse.py`) uses a 3-tiered fallback strategy per page to maximize extraction speed and handle difficult layouts:
 
 1. **Tier 1 — PyMuPDF (`fitz`)**: Fast text extraction for clean, native digital PDFs.
 2. **Tier 2 — Docling**: Deep layout-aware extraction for complex document structures, multi-column layouts, and tables.

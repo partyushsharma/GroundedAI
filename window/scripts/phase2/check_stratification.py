@@ -19,8 +19,8 @@ with open(GOLDEN_FILE, 'r', encoding='utf-8') as f:
 # Define targets from Golden Set Tracker
 targets = {
     "factoid": 80,
-    "exact identifier": 20,
-    "multi-hop": 35,
+    "exact_identifier": 20,
+    "multi_hop": 35,
     "comparative": 15,
     "temporal": 10,
     "unanswerable": 20,

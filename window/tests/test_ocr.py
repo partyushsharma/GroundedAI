@@ -1,14 +1,8 @@
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from ingest import parse
 
-from ingest.parse import extract_pdf
 
-def test_ocr():
-    pdf_path = Path("data/raw/06MDE170516F633150EBCFE438084174F7DECCDC20C.PDF")
-    if not pdf_path.exists():
-        return
-    result = extract_pdf(pdf_path)
-    assert result is not None
-    assert "text" in result
-    assert "tier_used" in result
+def test_ocr_fallback(sample_pdf, monkeypatch):
+    monkeypatch.setattr(parse, "extract_page_pymupdf", lambda *_: "")
+    monkeypatch.setattr(parse, "extract_all_pages_docling", lambda *_: [""])
+    monkeypatch.setattr(parse, "extract_page_tesseract", lambda *_: "Scanned page")
+    assert parse.extract_pdf_with_page_tiers(sample_pdf) == (["Scanned page"], ["tesseract"])

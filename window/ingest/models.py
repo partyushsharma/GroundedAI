@@ -1,5 +1,5 @@
 # src/ingest/models.py
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional, List, Dict, Any
 from datetime import date
 
@@ -43,7 +43,4 @@ class ChunkMeta(BaseModel):
         description="Catch-all for any additional custom fields without changing the schema."
     )
 
-    class Config:
-        # Allows you to create instances from JSON or dicts easily
-        populate_by_name = True
-        str_strip_whitespace = True
+    model_config = ConfigDict(populate_by_name=True, str_strip_whitespace=True)

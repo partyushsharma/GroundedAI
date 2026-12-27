@@ -43,6 +43,8 @@ def main():
             if q.get('is_unanswerable', False):
                 continue
             questions.append(q)
+    if not questions:
+        raise ValueError("No approved questions. Run hybrid-rag prepare first.")
     logger.info(f"Loaded {len(questions)} answerable questions")
 
     # 2. Load FAISS index and metadata

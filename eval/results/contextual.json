@@ -1,0 +1,87 @@
+{
+  "provisional": true,
+  "review": {
+    "approved": 0,
+    "excluded": 60,
+    "pending": 40,
+    "negatives": 14,
+    "mapped": 33,
+    "approved_by_type": {}
+  },
+  "measured": 33,
+  "unmapped": [
+    "q-47",
+    "q-49",
+    "q-53",
+    "q-68",
+    "q-69",
+    "q-78",
+    "q-83"
+  ],
+  "dataset": "82662ae18aa138d216f91090dff41c1163afc0e53241fac95262215b35c41729",
+  "corpus": "198eacf5da33fa5a43a800475d1b73a8d2a076a0b35e4abe70cf06765c5fb6e1",
+  "model": "bge",
+  "dim": 768,
+  "contextual": true,
+  "results": {
+    "flat": {
+      "shared_search_p95_ms": 131.96,
+      "metrics": {
+        "dense": {
+          "recall@10": 0.93939,
+          "precision@10": 0.1,
+          "ndcg@10": 0.74022,
+          "mrr@10": 0.68384
+        },
+        "sparse": {
+          "recall@10": 1.0,
+          "precision@10": 0.10606,
+          "ndcg@10": 0.92292,
+          "mrr@10": 0.89394
+        },
+        "rrf": {
+          "recall@10": 1.0,
+          "precision@10": 0.10606,
+          "ndcg@10": 0.86674,
+          "mrr@10": 0.8311
+        },
+        "rrf_10": {
+          "recall@10": 1.0,
+          "precision@10": 0.10606,
+          "ndcg@10": 0.86836,
+          "mrr@10": 0.83283
+        },
+        "rrf_100": {
+          "recall@10": 1.0,
+          "precision@10": 0.10606,
+          "ndcg@10": 0.86674,
+          "mrr@10": 0.8311
+        },
+        "diverse": {
+          "recall@10": 0.87879,
+          "precision@10": 0.09091,
+          "ndcg@10": 0.81115,
+          "mrr@10": 0.80909
+        },
+        "weighted_0.3": {
+          "recall@10": 1.0,
+          "precision@10": 0.10606,
+          "ndcg@10": 0.92674,
+          "mrr@10": 0.90909
+        },
+        "weighted_0.5": {
+          "recall@10": 1.0,
+          "precision@10": 0.10606,
+          "ndcg@10": 0.91671,
+          "mrr@10": 0.89646
+        },
+        "weighted_0.7": {
+          "recall@10": 1.0,
+          "precision@10": 0.10606,
+          "ndcg@10": 0.86593,
+          "mrr@10": 0.82857
+        }
+      }
+    }
+  }
+}

@@ -171,7 +171,8 @@ def process_all_pdfs(pdfs: list[Path], questions_per_pdf: int = 5):
 
 def main():
     # Get all PDFs (limit to a subset for initial testing)
-    pdfs = list(PDF_DIR.glob("*.pdf"))
+    from hybrid_rag.ingest.corpus import pdf_files
+    pdfs = list(pdf_files(PDF_DIR))
     logger.info(f"Found {len(pdfs)} PDFs")
     
     # For initial test, process a small batch

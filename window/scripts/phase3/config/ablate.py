@@ -58,6 +58,8 @@ def run_experiment(config_path: Path):
             q = json.loads(line)
             if not q.get('is_unanswerable', False):
                 questions.append(q)
+    if not questions:
+        raise ValueError("No approved questions. Run hybrid-rag prepare first.")
     logger.info(f"Loaded {len(questions)} answerable questions")
 
     # 2. Initialize pipeline (must come before the retrieval loop)

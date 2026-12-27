@@ -57,9 +57,9 @@ Sparse keyword search relies on exact word overlaps and term frequency inverse d
 
 Adding LLM-generated context naturally injects these vital keywords into the BM25 tokenized corpus, drastically boosting sparse retrieval recall for specific, named queries.
 
-### 2.3 Empirical Impact
-- **Recall@10**: Boosted by **3–8 percentage points absolute** over standard non-contextual hybrid retrieval.
-- **Chunk Disambiguation**: Eliminates cross-document confusion when multiple regulations contain near-identical clause wording (e.g., general definitions sections).
+### 2.3 Measurement status
+
+The archived model-generated context covers only part of the corpus. No improvement has been established on a human-reviewed test set. The current offline experiment uses document headers and is described in the [project guide](../../../README.md).
 
 ---
 

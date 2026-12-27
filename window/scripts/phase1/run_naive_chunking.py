@@ -5,6 +5,7 @@
 # Collect chunk count and token stats.
 # Save all chunks to data/processed/chunks.jsonl.
 
+import argparse
 import json
 import tiktoken
 from pathlib import Path
@@ -35,14 +36,21 @@ def count_tokens(text: str) -> int:
     return len(tokenizer.encode(text))
 
 def main():
-    all_pdfs = [p for p in RAW_DIR.iterdir() if p.is_file() and p.suffix.lower() == ".pdf"]
+    from hybrid_rag.ingest.corpus import pdf_files
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--chunk-size", type=int, default=CHUNK_SIZE)
+    args = parser.parse_args()
+    if not 64 <= args.chunk_size <= 4096:
+        parser.error("Use a chunk size from 64 to 4096")
+    all_pdfs = list(pdf_files(RAW_DIR))
     logger.info(f"Found {len(all_pdfs)} PDFs to process.")
     
     total_chunks = 0
     total_tokens = 0
     token_lengths = []  # list of token counts per chunk
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f_out:
+    temporary = OUTPUT_FILE.with_suffix(".tmp")
+    with open(temporary, "w", encoding="utf-8") as f_out:
         for pdf_path in all_pdfs:
             try:
                 # 1. Extract per-page text and tiers
@@ -60,7 +68,7 @@ def main():
                     ).model_dump()  # convert to dict for easier JSON storage
                     
                     # 3. Chunk the page
-                    chunk_records = chunk_text(text, meta)
+                    chunk_records = chunk_text(text, meta, args.chunk_size, args.chunk_size // 10)
                     
                     # 4. Write each chunk to JSONL and accumulate stats
                     for record in chunk_records:
@@ -77,13 +85,14 @@ def main():
                 
             except Exception as e:
                 logger.error(f"Failed on {pdf_path.name}: {e}")
-                continue
+                raise
 
     # ---------- Print final statistics ----------
     if total_chunks == 0:
         logger.warning("No chunks were created.")
         return
 
+    temporary.replace(OUTPUT_FILE)
     avg_tokens = total_tokens / total_chunks
     min_tokens = min(token_lengths)
     max_tokens = max(token_lengths)

@@ -1,0 +1,405 @@
+{
+  "provisional": true,
+  "review": {
+    "approved": 0,
+    "excluded": 60,
+    "pending": 40,
+    "negatives": 14,
+    "mapped": 33,
+    "approved_by_type": {}
+  },
+  "dataset": "82662ae18aa138d216f91090dff41c1163afc0e53241fac95262215b35c41729",
+  "corpus": "459a35527ff3496f6096da745ca4528bf3bf939a5d3643f8d29300c508f5b283",
+  "counts": {
+    "cited_gold_chunk": 21,
+    "retrieval_miss": 2,
+    "abstained_positive": 7,
+    "different_citation": 3,
+    "abstained": 13,
+    "answered_negative": 1
+  },
+  "judge": null,
+  "paired_labels": 0,
+  "kappa": null,
+  "items": [
+    {
+      "id": "q-20",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        2
+      ],
+      "response_hash": "b7d00aebd7d5bfcf5497048c45dcf0a247a9e73bd44d8adf8daba0989e6d9b96"
+    },
+    {
+      "id": "q-21",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        4
+      ],
+      "response_hash": "d02c706e99fd140770770dbb22b3c39df41bcb41df82757c004f43c5b25b2588"
+    },
+    {
+      "id": "q-22",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        5
+      ],
+      "response_hash": "28346f469a31ef2a72a6fe923b7f6d94ec05afa6bfa8d1bf4d8919975dd7888f"
+    },
+    {
+      "id": "q-23",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        10
+      ],
+      "response_hash": "23fd9871bc2e47dc3b82a02245c2c70c4261a4524c706cd91fff50a2421d65a4"
+    },
+    {
+      "id": "q-24",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        8
+      ],
+      "response_hash": "47209f2f3b7deb5a6f9dfc793dc7d4b78a00dc0132c554244408e4970526d0f8"
+    },
+    {
+      "id": "q-25",
+      "outcome": "retrieval_miss",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "q-26",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        21
+      ],
+      "response_hash": "d337211fff07675a90b4920ccf382e75c6a7a5a25ed319f1e8fbb46512cc3358"
+    },
+    {
+      "id": "q-27",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        16
+      ],
+      "response_hash": "4610a0894faf15b92f387309774015702474f730dbefb875136cc1d1e234605e"
+    },
+    {
+      "id": "q-28",
+      "outcome": "abstained_positive",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "q-29",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        41
+      ],
+      "response_hash": "e5a237e1a1863be35c04c4694137524f24dd5701108a0bbd15316584db16f5e7"
+    },
+    {
+      "id": "q-45",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        48
+      ],
+      "response_hash": "2cce18f0d8933e78ff19c97c613ee1a4aa51f0699022afcc757521e474ee9c2d"
+    },
+    {
+      "id": "q-46",
+      "outcome": "abstained_positive",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "q-48",
+      "outcome": "abstained_positive",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "q-50",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        77
+      ],
+      "response_hash": "1117c5f75200ad471e369761c32ba59618651607ca6251229656234b439b3308"
+    },
+    {
+      "id": "q-51",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        88
+      ],
+      "response_hash": "e0d4a3fb337b05961cde25a14bdb2120a1127291710bae972d7da92e44f7ef51"
+    },
+    {
+      "id": "q-52",
+      "outcome": "abstained_positive",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "q-54",
+      "outcome": "different_citation",
+      "mode": "extractive",
+      "cited": [
+        101
+      ],
+      "response_hash": "9d6714cd562a6780fa5d214d11cdea3dc12663353a1beb80fe373aef5a700c4d"
+    },
+    {
+      "id": "q-65",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        144
+      ],
+      "response_hash": "8e04a83051b400d76739981da78b50c1ebff240b86b11e48731d095c38ce6e1b"
+    },
+    {
+      "id": "q-66",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        153
+      ],
+      "response_hash": "e32da1c2c1afb075a7f7c0a1ca84e89c9a98f2fe69efda646d56fff448c68ec3"
+    },
+    {
+      "id": "q-67",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        169
+      ],
+      "response_hash": "fd7e283b57058dbf6ac9429b2d387a257b1087686621a7ad12be3ab2320b5c89"
+    },
+    {
+      "id": "q-75",
+      "outcome": "different_citation",
+      "mode": "extractive",
+      "cited": [
+        190
+      ],
+      "response_hash": "5fd7b3cd4114fb55eda06309fcc7dc3e8165f1fed82cafbdf5e50990875aa3d0"
+    },
+    {
+      "id": "q-76",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        190
+      ],
+      "response_hash": "e4258f6c62b725d7b53cbafda0ad24d6a055c6022d917a45138cfa0a2627b75f"
+    },
+    {
+      "id": "q-77",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        200
+      ],
+      "response_hash": "95512f0cebf9a5af246d49aa95fe660500fa405318a42fe486f882d4873c40e4"
+    },
+    {
+      "id": "q-79",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        184
+      ],
+      "response_hash": "6a714fd65ec86e07532733bf9f11ce179be3f24175402b23b9c1b7a6c1bcad88"
+    },
+    {
+      "id": "q-80",
+      "outcome": "abstained_positive",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "q-81",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        219
+      ],
+      "response_hash": "1c65f442bc52f80b3517d075e2f8e19221f19d2b15072e94b8aae3a960448f5b"
+    },
+    {
+      "id": "q-82",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        227
+      ],
+      "response_hash": "bc78f269ec3188dc4c7d4ab4439bb52146990059db4d590cb1b3cbbaad383b00"
+    },
+    {
+      "id": "q-84",
+      "outcome": "retrieval_miss",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "q-95",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        239
+      ],
+      "response_hash": "d95ffdd1f571c3500719c90c56374c0cb571e6630ff5eb71ad7a5debcd8de04b"
+    },
+    {
+      "id": "q-96",
+      "outcome": "cited_gold_chunk",
+      "mode": "extractive",
+      "cited": [
+        246
+      ],
+      "response_hash": "7a86b0117963ed15662cec9ff9dd18fd76f1409620a2917682ec5124b747db0c"
+    },
+    {
+      "id": "q-97",
+      "outcome": "abstained_positive",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "q-98",
+      "outcome": "abstained_positive",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "q-99",
+      "outcome": "different_citation",
+      "mode": "extractive",
+      "cited": [
+        238
+      ],
+      "response_hash": "e23f2e2c53c5d37f9cf4c7290c9e8ea3a60e1e75cd64a4c077314906bf7e30ef"
+    },
+    {
+      "id": "u-0",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "u-1",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "u-3",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "u-7",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "u-8",
+      "outcome": "answered_negative",
+      "mode": "extractive",
+      "cited": [
+        693
+      ],
+      "response_hash": "785c8a65c388a3b9dea6a75caebf21c3335f1b97a464193784f3d77433e321b8"
+    },
+    {
+      "id": "u-9",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "u-10",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "u-11",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "u-12",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "u-15",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "u-16",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "u-17",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "u-18",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    },
+    {
+      "id": "u-19",
+      "outcome": "abstained",
+      "mode": "insufficient_evidence",
+      "cited": [],
+      "response_hash": "0f2d62ba8f9f248c45f1be63705ad586b7460f44e67ff0f146e86bd34148ab05"
+    }
+  ]
+}
